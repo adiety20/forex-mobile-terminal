@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d12">
+  <meta name="description" content="Dashboard forex ramah ponsel dengan chart TradingView dan strategi edukasi simulasi.">
+  <title>Forex Terminal — Market Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0a0d12;--panel:#10151d;--line:#202936;--muted:#8290a3;--text:#e8edf4;--green:#35d49a;--cyan:#61b8ff;--amber:#f4bd63;--radius:14px;font-family:Manrope,system-ui,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% -10%,#18283b 0,transparent 36%),var(--bg);color:var(--text);min-width:320px}button{font:inherit;color:inherit}.mono{font-family:"DM Mono",monospace}.shell{max-width:1440px;margin:auto;padding:0 28px}
+    .topbar{height:72px;border-bottom:1px solid #ffffff0c;display:flex;align-items:center;gap:36px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);font-size:15px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#3ddeb0,#148d91);display:grid;place-items:center;color:#07120f;font-weight:900}.brand-name span{color:#94a3b7;font-weight:500}.nav{display:flex;gap:24px;height:100%;align-items:center}.nav a{height:100%;display:flex;align-items:center;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;position:relative}.nav a.active,.nav a:hover{color:var(--text)}.nav a.active:after{content:"";position:absolute;height:2px;background:var(--green);bottom:-1px;left:0;right:0}.top-right{margin-left:auto;display:flex;align-items:center;gap:18px}.market-state{display:flex;align-items:center;gap:8px;color:#a7b4c5;font-size:11px}.dot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #35d49a80}.clock{font-size:11px;color:var(--muted)}
+    main{padding:28px 0 50px}.intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;gap:16px}.eyebrow{color:var(--green);font:10px "DM Mono",monospace;letter-spacing:.16em}.intro h1{font-size:25px;line-height:1.2;letter-spacing:-.055em;margin:7px 0 6px}.intro p{margin:0;color:var(--muted);font-size:12px}.session{color:#a5b2c2;font-size:11px;display:flex;align-items:center;gap:8px;padding-bottom:4px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#111720,#0f141b);border-radius:var(--radius);overflow:hidden}.chart-panel{min-width:0}.panel-head{padding:17px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.pair-title{display:flex;align-items:center;gap:12px;min-width:0}.pair-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#1b2632;color:#dce6f2;font-size:11px;font-weight:800;flex:none}.pair-title h2{font-size:15px;margin:0 0 4px}.pair-title p{font-size:10px;color:var(--muted);margin:0}.market-open{font-size:9px;color:var(--green);background:#12342b;padding:5px 8px;border-radius:20px;white-space:nowrap}.chart-controls{display:flex;gap:5px}.tf{background:transparent;border:1px solid transparent;border-radius:7px;color:var(--muted);font:10px "DM Mono",monospace;padding:7px 9px;cursor:pointer}.tf.active,.tf:hover{background:#1b2632;color:var(--text);border-color:#283546}.tf:focus-visible,.pair-tab:focus-visible,.watch-row:focus-visible,.nav a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .chart-wrap{height:440px;background:#0d1218;position:relative}.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}.chart-attribution{position:absolute;bottom:5px;left:10px;color:#8391a2;font-size:9px;pointer-events:none}.chart-attribution a{color:#9aaabd;pointer-events:auto}.pair-strip{display:flex;overflow:auto;border-top:1px solid var(--line);scrollbar-width:thin}.pair-tab{min-width:112px;flex:1;padding:12px 13px;border:0;border-right:1px solid var(--line);background:transparent;text-align:left;cursor:pointer}.pair-tab:hover,.pair-tab.active{background:#151d27}.pair-tab.active{box-shadow:inset 0 2px var(--green)}.pair-tab b{display:block;font-size:10px;margin-bottom:4px}.pair-tab span{display:block;color:var(--muted);font:9px "DM Mono",monospace}
+    .side{display:grid;gap:14px}.side .panel-head{padding:15px 16px}.side h3{font-size:12px;margin:0}.count{font:9px "DM Mono",monospace;color:var(--muted)}.watchlist{padding:0 14px 7px}.watch-row{display:flex;align-items:center;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #ffffff0b;cursor:pointer}.watch-row:last-child{border-bottom:0}.watch-row:hover .watch-name{color:var(--green)}.watch-name{font-size:11px;font-weight:700}.watch-sub{font:9px "DM Mono",monospace;color:var(--muted);margin-top:3px}.watch-side{text-align:right;color:#aab6c6;font:10px "DM Mono",monospace}.watch-side small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+    .agent-list{padding:5px 14px 12px}.agent{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid #ffffff0b}.agent:last-child{border-bottom:0}.agent-icon{height:30px;width:30px;border-radius:9px;background:#1b2632;display:grid;place-items:center;color:var(--cyan);font-size:12px}.agent strong{font-size:10px;display:block}.agent p{font-size:9px;line-height:1.5;color:var(--muted);margin:3px 0 0}.agent-tag{color:var(--amber);font:8px "DM Mono",monospace;background:#302719;padding:5px 6px;border-radius:5px;white-space:nowrap}
+    .education{border:1px solid #293445;background:#101721;border-radius:var(--radius);margin-top:16px;padding:15px 17px;display:grid;grid-template-columns:28px 1fr;gap:12px}.info-icon{width:26px;height:26px;border-radius:8px;background:#1b2a3a;color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:12px}.education strong{font-size:11px}.education p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.7}.education a{color:#8cc8ff}.section-heading{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px}.section-heading h2{font-size:15px;margin:0}.section-heading span{color:var(--muted);font:9px "DM Mono",monospace}.strategies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.strategy{padding:16px;border:1px solid var(--line);border-radius:12px;background:#10151d}.strategy-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.strategy-top strong{font-size:11px}.strategy-num{font:10px "DM Mono",monospace;color:#8290a3}.strategy p{font-size:10px;color:var(--muted);line-height:1.65;margin:0}.strategy .status{margin-top:13px;color:#a9b6c5;font:9px "DM Mono",monospace}.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-right:7px}.footer{border-top:1px solid #ffffff0d;padding:18px 0 24px;color:#69778a;font-size:9px;line-height:1.7;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:900px){.shell{padding:0 18px}.layout{grid-template-columns:minmax(0,1fr) 260px;gap:12px}.chart-wrap{height:390px}}
+    @media(max-width:680px){.shell{padding:0 12px}.topbar{height:58px;gap:15px}.brand{font-size:13px}.brand-mark{width:27px;height:27px}.nav{gap:14px}.nav a{font-size:10px}.nav a:nth-child(3){display:none}.top-right{gap:0}.market-state{font-size:0}.market-state .dot{height:8px;width:8px}.clock{display:none}main{padding:21px 0 32px}.intro{align-items:flex-start;flex-direction:column;margin-bottom:15px}.intro h1{font-size:22px}.intro p{font-size:10px}.session{font-size:9px}.layout{display:flex;flex-direction:column}.chart-panel,.side{width:100%}.side{grid-template-columns:1fr}.panel-head{padding:13px}.pair-title{gap:9px}.pair-icon{width:33px;height:33px}.pair-title h2{font-size:13px}.pair-title p{font-size:9px}.market-open{font-size:8px;padding:5px 7px}.chart-controls{gap:1px}.tf{padding:6px 7px;font-size:9px}.chart-wrap{height:355px}.pair-tab{min-width:92px;padding:11px 10px}.pair-tab b{font-size:9px}.education{margin-top:12px;padding:13px;gap:9px}.education p{font-size:9px}.section-heading{margin-top:22px}.strategies{grid-template-columns:1fr;gap:8px}.strategy{padding:13px}.strategy p{max-width:500px}.footer{flex-direction:column;gap:7px}.watchlist{display:grid;grid-template-columns:1fr 1fr;column-gap:13px}.watch-row{padding:10px 1px}.agent-list{display:grid;grid-template-columns:1fr}.side .panel-head{padding:13px}}
+    @media(max-width:380px){.nav{gap:9px}.nav a{font-size:9px}.chart-wrap{height:320px}.tf{padding:5px 6px}.watchlist{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Forex Terminal beranda"><span class="brand-mark">F</span><span class="brand-name">forex<span>terminal</span></span></a>
+      <nav class="nav" aria-label="Navigasi utama"><a class="active" href="#terminal">Terminal</a><a href="#agents">Agen</a><a href="#guide">Panduan</a></nav>
+      <div class="top-right"><span class="market-state"><i class="dot"></i>CHART EKSTERNAL</span><span class="clock mono" id="clock">--:--:-- WIB</span></div>
+    </header>
+    <main id="top">
+      <div class="intro"><div><div class="eyebrow">FOREX / MARKET MONITOR</div><h1>Terminal pasar</h1><p>Pantau pasangan mayor dan pelajari kerangka strategi dalam satu layar.</p></div><div class="session"><i class="dot"></i><span>Waktu lokal · <b id="session-time">--:-- WIB</b></span></div></div>
+      <div class="layout" id="terminal">
+        <section class="panel chart-panel" aria-label="Grafik forex">
+          <div class="panel-head"><div class="pair-title"><div class="pair-icon" id="pair-icon">EU</div><div><h2 id="pair-heading">EUR / USD</h2><p id="pair-sub">Euro / Dolar AS · FX_IDC</p></div><span class="market-open">PASAR FOREX</span></div><div class="chart-controls" aria-label="Pilih timeframe"><button class="tf" data-interval="5">5m</button><button class="tf active" data-interval="15">15m</button><button class="tf" data-interval="60">1h</button><button class="tf" data-interval="D">1D</button></div></div>
+          <div class="chart-wrap"><div class="tradingview-widget-container"><div id="tv-chart" class="tradingview-widget-container__widget"></div></div><div class="chart-attribution">Chart oleh <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView</a></div></div>
+          <div class="pair-strip" id="pair-strip" aria-label="Pasangan populer"></div>
+        </section>
+        <aside class="side">
+          <section class="panel"><div class="panel-head"><h3>Daftar pantauan</h3><span class="count">6 PAIR</span></div><div class="watchlist" id="watchlist"></div></section>
+          <section class="panel"><div class="panel-head"><h3>Lab strategi</h3><span class="count">MODE SIMULASI</span></div><div class="agent-list">
+            <div class="agent"><div class="agent-icon">↗</div><div><strong>Trend Lens</strong><p>Kerangka edukasi mengikuti tren dan struktur harga.</p></div><span class="agent-tag">DEMO</span></div>
+            <div class="agent"><div class="agent-icon">⌁</div><div><strong>Momentum Scout</strong><p>Contoh pendekatan momentum; bukan rekomendasi.</p></div><span class="agent-tag">DEMO</span></div>
+            <div class="agent"><div class="agent-icon">◇</div><div><strong>Breakout Radar</strong><p>Materi simulasi area breakout dan risiko.</p></div><span class="agent-tag">DEMO</span></div>
+          </div></section>
+        </aside>
+      </div>
+      <div class="education" id="guide"><div class="info-icon">i</div><div><strong>Data chart disediakan oleh TradingView</strong><p>Grafik dimuat dari widget eksternal; ketersediaan, pembaruan, dan kemungkinan jeda data mengikuti TradingView dan penyedia instrumen. Situs ini tidak terhubung ke broker, tidak mengeksekusi order, dan tidak meminta API key. Konten agen di bawah adalah materi simulasi/edukasi, bukan sinyal trading atau saran investasi.</p></div></div>
+      <div class="section-heading" id="agents"><h2>Eksperimen strategi</h2><span>BUKAN SINYAL PASAR</span></div>
+      <div class="strategies">
+        <article class="strategy"><div class="strategy-top"><strong>01 · Trend following</strong><span class="strategy-num">TREND</span></div><p>Kerangka belajar: amati arah swing dan konfirmasi beberapa timeframe sebelum menyusun skenario. Tidak menghitung data harga atau membuka posisi.</p><div class="status">Edukasi · simulasi saja</div></article>
+        <article class="strategy"><div class="strategy-top"><strong>02 · Momentum</strong><span class="strategy-num">MOMENTUM</span></div><p>Kerangka belajar: pahami kekuatan gerak dan risiko perubahan volatilitas. Widget chart tidak mengirim data ke modul strategi.</p><div class="status">Edukasi · simulasi saja</div></article>
+        <article class="strategy"><div class="strategy-top"><strong>03 · Breakout</strong><span class="strategy-num">LEVELS</span></div><p>Kerangka belajar: kenali level harga dan kemungkinan false breakout. Belum ada feed OHLC untuk menghasilkan analisis otomatis.</p><div class="status">Edukasi · simulasi saja</div></article>
+      </div>
+    </main>
+    <footer class="footer"><span>Forex Terminal · Dashboard pemantauan, bukan layanan broker.</span><span>Trading berisiko tinggi. Periksa sumber harga dan lakukan riset mandiri.</span></footer>
+  </div>
+  <script>
+    const pairs=[
+      {symbol:"FX_IDC:EURUSD",code:"EUR/USD",name:"Euro / Dolar AS",icon:"EU"},
+      {symbol:"FX_IDC:GBPUSD",code:"GBP/USD",name:"Pound Sterling / Dolar AS",icon:"GU"},
+      {symbol:"FX_IDC:USDJPY",code:"USD/JPY",name:"Dolar AS / Yen Jepang",icon:"UJ"},
+      {symbol:"FX_IDC:AUDUSD",code:"AUD/USD",name:"Dolar Australia / Dolar AS",icon:"AU"},
+      {symbol:"FX_IDC:USDCAD",code:"USD/CAD",name:"Dolar AS / Dolar Kanada",icon:"UC"},
+      {symbol:"FX_IDC:USDCHF",code:"USD/CHF",name:"Dolar AS / Franc Swiss",icon:"UF"}
+    ];
+    let activePair=pairs[0];
+    let activeInterval="15";
+    const chart=document.getElementById("tv-chart");
+    function renderChart(){
+      chart.replaceChildren();
+      const script=document.createElement("script");
+      script.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+      script.async=true;
+      script.textContent=JSON.stringify({autosize:true,symbol:activePair.symbol,interval:activeInterval,timezone:"Asia/Jakarta",theme:"dark",style:"1",locale:"id",enable_publishing:false,hide_top_toolbar:false,hide_legend:false,allow_symbol_change:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
+      chart.appendChild(script);
+      document.getElementById("pair-heading").textContent=activePair.code.replace("/"," / ");
+      document.getElementById("pair-sub").textContent=activePair.name+" · FX_IDC";
+      document.getElementById("pair-icon").textContent=activePair.icon;
+      document.querySelectorAll(".pair-tab,.watch-row").forEach(el=>el.classList.toggle("active",el.dataset.symbol===activePair.symbol));
+    }
+    function selectPair(pair){activePair=pair;renderChart()}
+    const strip=document.getElementById("pair-strip");
+    const watchlist=document.getElementById("watchlist");
+    pairs.forEach((pair,index)=>{
+      const tab=document.createElement("button");
+      tab.className="pair-tab"+(index===0?" active":"");
+      tab.dataset.symbol=pair.symbol;
+      tab.setAttribute("aria-label","Tampilkan "+pair.code);
+      tab.innerHTML="<b>"+pair.code+"</b><span>FX_IDC</span>";
+      tab.addEventListener("click",()=>selectPair(pair));
+      strip.appendChild(tab);
+      const row=document.createElement("div");
+      row.className="watch-row"+(index===0?" active":"");
+      row.dataset.symbol=pair.symbol;
+      row.tabIndex=0;
+      row.setAttribute("role","button");
+      row.setAttribute("aria-label","Tampilkan "+pair.code);
+      row.innerHTML="<div><div class=\"watch-name\">"+pair.code+"</div><div class=\"watch-sub\">"+pair.name+"</div></div><div class=\"watch-side\">LIHAT<small>↗ CHART</small></div>";
+      row.addEventListener("click",()=>selectPair(pair));
+      row.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectPair(pair)}});
+      watchlist.appendChild(row);
+    });
+    document.querySelectorAll(".tf").forEach(button=>button.addEventListener("click",()=>{
+      activeInterval=button.dataset.interval;
+      document.querySelectorAll(".tf").forEach(item=>item.classList.toggle("active",item===button));
+      renderChart();
+    }));
+    function updateClock(){
+      const formatted=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
+      document.getElementById("clock").textContent=formatted+" WIB";
+      document.getElementById("session-time").textContent=formatted+" WIB";
+    }
+    updateClock();
+    setInterval(updateClock,1000);
+    renderChart();
+  </script>
+</body>
+</html>
